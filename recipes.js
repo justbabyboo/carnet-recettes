@@ -893,5 +893,24 @@ window.RECIPES = [
       "Bats les œufs en omelette, pousse les légumes dans un coin du wok, puis verse les œufs de l'autre côté. Brouille les œufs, puis mélange-les avec les légumes.",
       "Égoutte les nouilles et ajoute-les au wok avec la sauce. Fais revenir 5 min. Ajoute le vert des cébettes et mélange."
     ]
+  },
+  {
+    id:"obazda", name:"Obazda", emoji:"🧀",
+    image:"images/obazda.jpg", servings:4, temps:15, tags:["végé","sans cuisson"],
+    ingredients:[
+      {item:"camembert", qty:200, unit:"g", cat:"Crèmerie"},
+      {item:"beurre", qty:20, unit:"g", cat:"Crèmerie"},
+      {item:"crème ou fromage frais", qty:3, unit:"c.s.", cat:"Crèmerie"},
+      {item:"oignon", qty:1, unit:"", cat:"Légumes"},
+      {item:"paprika", qty:1, unit:"c.c.", cat:"Épicerie"},
+      {item:"sel", qty:0, unit:"", cat:"Épicerie"},
+      {item:"poivre", qty:0, unit:"", cat:"Épicerie"},
+    ],
+    steps:[
+      "Sors le camembert et le beurre à l'avance pour qu'ils soient bien mous (température ambiante).",
+      "Écrase le camembert à la fourchette, ajoute le beurre mou et la crème (ou le fromage frais), et mélange en une pâte grossière.",
+      "Émince très finement l'oignon et incorpore-le avec le paprika, du sel et du poivre.",
+      "Laisse reposer au frais au moins 1 h pour que les saveurs se développent. Sers à l'apéro avec des bretzels, du pain de campagne ou des radis."
+    ]
   }
 ];
