@@ -28,7 +28,7 @@ window.RECIPES = [
       {item:"concombre", qty:1, unit:"", cat:"Légumes"},
       {item:"cébettes (oignons verts)", qty:1, unit:"botte", cat:"Légumes"},
       {item:"épinards frais", qty:60, unit:"g", cat:"Légumes"},
-      {item:"basilic frais (ou 1 c.s. de basilic séché)", qty:20, unit:"g", cat:"Herbes"},
+      {item:"basilic frais", qty:20, unit:"g", cat:"Herbes"},
       {item:"ciboulette", qty:4, unit:"c.s.", cat:"Herbes"},
       {item:"ail", qty:2, unit:"gousses", cat:"Légumes"},
       {item:"citron", qty:1, unit:"", cat:"Fruits"},
@@ -40,7 +40,7 @@ window.RECIPES = [
     steps:[
       "Faire tremper les noix de cajou 15 min à l'eau chaude (ou une nuit à froid).",
       "Hacher très finement chou, concombre, cébettes et ciboulette dans un grand saladier.",
-      "Mixer cajous égouttés, épinards, basilic, levure maltée, ail, jus de citron, huile, eau et sel jusqu'à une sauce lisse et bien verte. (Avec du basilic séché : mettre ~1 c.s., laisser reposer la sauce 10 min pour qu'il se réhydrate, puis goûter et ajuster.)",
+      "Mixer cajous égouttés, épinards, basilic, levure maltée, ail, jus de citron, huile, eau et sel jusqu'à une sauce lisse et bien verte.",
       "Verser la sauce, mélanger, rectifier sel/citron et servir frais."
     ]
   },
