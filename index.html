@@ -202,7 +202,8 @@
 </div>
 
 <script src="recipes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script>
 /* Les recettes sont chargées depuis recipes.js (window.RECIPES).
    Pour ajouter / modifier une recette, édite recipes.js — pas ce fichier. */
@@ -213,8 +214,15 @@ const RECIPES = (window.RECIPES || []);
    Rempli => liste de courses partagée et synchronisée en direct entre vous deux.
    La clé = la clé PUBLISHABLE Supabase (sb_publishable_...), JAMAIS la clé secrète. */
 const CONFIG = {
-  url:  "https://mqywmnylglrgbnjurppm.supabase.co",  // ex : https://xxxxxxxx.supabase.co
-  key:  "sb_publishable_BxeLUpWxJwtu9rA6MTaMyQ_gi6m9HTL",  // clé publishable (sb_publishable_...)
+  // Config Firebase (publique par design) — projet carnet-recettes-61815
+  firebase: {
+    apiKey: "AIzaSyDE3aXc57HETKoFHA5Gmtos9UqoLYo-65M",
+    authDomain: "carnet-recettes-61815.firebaseapp.com",
+    projectId: "carnet-recettes-61815",
+    storageBucket: "carnet-recettes-61815.firebasestorage.app",
+    messagingSenderId: "600830891234",
+    appId: "1:600830891234:web:8f42b4e123b27f13263abb"
+  },
   list: "carnet-cm-7f3a9"    // code secret partagé entre Can et toi
 };
 
@@ -459,10 +467,10 @@ function openSheet(id){
     </div>`;
   openId = id;
   renderRating(id);
-  renderComments(id);
+  watchComments(id);
   $("#sheet").classList.add("open"); $("#sheet-back").classList.add("open");
 }
-function closeSheet(){ openId=null; $("#sheet").classList.remove("open"); $("#sheet-back").classList.remove("open"); }
+function closeSheet(){ openId=null; stopComments(); $("#sheet").classList.remove("open"); $("#sheet-back").classList.remove("open"); }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
 
 /* ---- note (étoiles) ---- */
@@ -505,7 +513,7 @@ function addComment(id){
 function delComment(id, cid){
   const arr = (comments.get(id)||[]).filter(c=>String(c.id)!==String(cid));
   comments.set(id, arr); renderComments(id);
-  if(!String(cid).startsWith("tmp")) dbDelComment(cid);
+  if(!String(cid).startsWith("tmp")) dbDelComment(id, cid);
 }
 
 /* ---- shopping list (auto) ---- */
@@ -643,11 +651,21 @@ function setView(v){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* ---- synchro temps réel (Supabase) ---- */
-const supa = (CONFIG.url && CONFIG.key && window.supabase)
-  ? window.supabase.createClient(CONFIG.url, CONFIG.key) : null;
-const SHARED = !!supa;
+/* ---- synchro temps réel (Firebase Firestore) ---- */
+let db = null;
+try{
+  if(CONFIG.firebase && window.firebase){
+    firebase.initializeApp(CONFIG.firebase);
+    db = firebase.firestore();
+    try{ db.enablePersistence({synchronizeTabs:true}).catch(()=>{}); }catch(e){}
+  }
+}catch(e){ console.warn(e); }
+const SHARED = !!db;
 const LIST = CONFIG.list || "carnet";
+const FV = (window.firebase && firebase.firestore) ? firebase.firestore.FieldValue : null;
+const listRef    = () => db.collection("lists").doc(LIST);
+const manualCol  = () => db.collection("lists").doc(LIST).collection("manual");
+const recipesCol = () => db.collection("recipes");
 
 function showStatus(){
   const el = $("#sync-status"); if(!el) return;
@@ -657,41 +675,40 @@ function showStatus(){
   else { el.textContent = "… Connexion à la liste partagée"; el.className = "sync"; }
 }
 
-async function dbAddCart(id){ if(!SHARED)return; try{ await supa.from("cart").upsert({list_id:LIST,recipe_id:id,servings:sel.get(id)||4}); }catch(e){console.warn(e);} }
-async function dbDelCart(id){ if(!SHARED)return; try{ await supa.from("cart").delete().eq("list_id",LIST).eq("recipe_id",id); }catch(e){console.warn(e);} }
-async function dbServings(id){ if(!SHARED||!cart.has(id))return; try{ await supa.from("cart").update({servings:sel.get(id)}).eq("list_id",LIST).eq("recipe_id",id); }catch(e){console.warn(e);} }
-async function dbCheck(key){ if(!SHARED)return; try{ await supa.from("checks").upsert({list_id:LIST,item_key:key}); }catch(e){console.warn(e);} }
-async function dbUncheck(key, legacy){ if(!SHARED)return; try{ const keys=[key,...((legacy||[]))]; await supa.from("checks").delete().eq("list_id",LIST).in("item_key",keys); }catch(e){console.warn(e);} }
-async function dbClearChecks(){ if(!SHARED)return; try{ await supa.from("checks").delete().eq("list_id",LIST); }catch(e){console.warn(e);} }
-async function dbAddManual(id,item,cat){ if(!SHARED)return; try{ await supa.from("manual_items").upsert({id,list_id:LIST,item,cat}); }catch(e){console.warn(e);} }
-async function dbDelManual(id){ if(!SHARED)return; try{ await supa.from("manual_items").delete().eq("id",id); }catch(e){console.warn(e);} }
-async function dbSetImage(id,url){ if(!SHARED)return; try{ await supa.from("recipe_images").upsert({recipe_id:id,url,updated_at:new Date().toISOString()}); }catch(e){console.warn(e);} }
-async function dbDelImage(id){ if(!SHARED)return; try{ await supa.from("recipe_images").delete().eq("recipe_id",id); }catch(e){console.warn(e);} }
-async function dbSetRating(id,stars){ if(!SHARED)return; try{ await supa.from("recipe_ratings").upsert({recipe_id:id,stars,updated_at:new Date().toISOString()}); }catch(e){console.warn(e);} }
-async function dbDelRating(id){ if(!SHARED)return; try{ await supa.from("recipe_ratings").delete().eq("recipe_id",id); }catch(e){console.warn(e);} }
-async function dbAddComment(id,author,body){ if(!SHARED)return; try{ await supa.from("recipe_comments").insert({recipe_id:id,author,body}); }catch(e){console.warn(e);} }
-async function dbDelComment(cid){ if(!SHARED)return; try{ await supa.from("recipe_comments").delete().eq("id",cid); }catch(e){console.warn(e);} }
+async function dbAddCart(id){ if(!SHARED)return; try{ await listRef().set({cart:{[id]: sel.get(id)||4}},{merge:true}); }catch(e){console.warn(e);} }
+async function dbDelCart(id){ if(!SHARED)return; try{ await listRef().set({cart:{[id]: FV.delete()}},{merge:true}); }catch(e){console.warn(e);} }
+async function dbServings(id){ if(!SHARED||!cart.has(id))return; try{ await listRef().set({cart:{[id]: sel.get(id)}},{merge:true}); }catch(e){console.warn(e);} }
+async function dbCheck(key){ if(!SHARED)return; try{ await listRef().set({checks: FV.arrayUnion(key)},{merge:true}); }catch(e){console.warn(e);} }
+async function dbUncheck(key, legacy){ if(!SHARED)return; try{ const keys=[key,...((legacy||[]))]; await listRef().set({checks: FV.arrayRemove(...keys)},{merge:true}); }catch(e){console.warn(e);} }
+async function dbClearChecks(){ if(!SHARED)return; try{ await listRef().set({checks: []},{merge:true}); }catch(e){console.warn(e);} }
+async function dbAddManual(id,item,cat){ if(!SHARED)return; try{ await manualCol().doc(id).set({item,cat}); }catch(e){console.warn(e);} }
+async function dbDelManual(id){ if(!SHARED)return; try{ await manualCol().doc(id).delete(); }catch(e){console.warn(e);} }
+async function dbSetImage(id,url){ if(!SHARED)return; try{ await recipesCol().doc(id).set({image:url},{merge:true}); }catch(e){console.warn(e);} }
+async function dbDelImage(id){ if(!SHARED)return; try{ await recipesCol().doc(id).set({image: FV.delete()},{merge:true}); }catch(e){console.warn(e);} }
+async function dbSetRating(id,stars){ if(!SHARED)return; try{ await recipesCol().doc(id).set({stars},{merge:true}); }catch(e){console.warn(e);} }
+async function dbDelRating(id){ if(!SHARED)return; try{ await recipesCol().doc(id).set({stars: FV.delete()},{merge:true}); }catch(e){console.warn(e);} }
+async function dbAddComment(id,author,body){ if(!SHARED)return; try{ await recipesCol().doc(id).collection("comments").add({author,body,created_at:new Date().toISOString()}); }catch(e){console.warn(e);} }
+async function dbDelComment(recipeId,cid){ if(!SHARED)return; try{ await recipesCol().doc(recipeId).collection("comments").doc(cid).delete(); }catch(e){console.warn(e);} }
 
-/* ---- changer la photo d'une recette (upload Supabase Storage) ---- */
+/* ---- changer la photo d'une recette (stockée en data URL dans Firestore) ---- */
 function pmsg(id,t){ const e=$("#pm-"+id); if(e) e.textContent=t; }
-async function resizeImage(file, max=1200, q=0.85){
+async function resizeImageDataURL(file, max=800){
   const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); });
   let w=img.width, h=img.height;
   if(Math.max(w,h)>max){ const s=max/Math.max(w,h); w=Math.round(w*s); h=Math.round(h*s); }
   const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
   cv.getContext("2d").drawImage(img,0,0,w,h);
-  return await new Promise(r=>cv.toBlob(r,"image/jpeg",q));
+  let q=0.6, url=cv.toDataURL("image/jpeg",q);
+  while(url.length>900000 && q>0.3){ q-=0.1; url=cv.toDataURL("image/jpeg",q); }  // rester sous la limite 1 Mo/doc de Firestore
+  return url;
 }
 async function onPhotoPick(id, input){
   const file = input.files && input.files[0]; if(!file) return;
-  if(!SHARED){ pmsg(id,"Active la synchro Supabase pour changer les photos."); return; }
-  pmsg(id,"Envoi de la photo…");
+  if(!SHARED){ pmsg(id,"Synchro indisponible pour changer la photo."); return; }
+  pmsg(id,"Traitement de la photo…");
   try{
-    const blob = await resizeImage(file);
-    const path = `${id}-${Date.now()}.jpg`;
-    const up = await supa.storage.from("photos").upload(path, blob, { contentType:"image/jpeg", upsert:false });
-    if(up.error) throw up.error;
-    const url = supa.storage.from("photos").getPublicUrl(path).data.publicUrl;
+    const url = await resizeImageDataURL(file);
+    if(url.length>1000000) throw new Error("photo trop lourde");
     overrides.set(id, url);
     await dbSetImage(id, url);
     renderGrid(); openSheet(id); pmsg(id,"Photo mise à jour ✓");
@@ -703,58 +720,49 @@ async function removePhoto(id){
   renderGrid(); openSheet(id);
 }
 
-let pulling=false;
-async function pullState(){
-  if(!SHARED || pulling) return; pulling=true;
-  try{
-    const [c,k,im,ra,cm] = await Promise.all([
-      supa.from("cart").select("recipe_id,servings").eq("list_id",LIST),
-      supa.from("checks").select("item_key").eq("list_id",LIST),
-      supa.from("recipe_images").select("recipe_id,url"),
-      supa.from("recipe_ratings").select("recipe_id,stars"),
-      supa.from("recipe_comments").select("id,recipe_id,author,body,created_at").order("created_at",{ascending:true})
-    ]);
-    // Supabase fait AUTORITÉ quand la lecture réussit (même vide) → les 2 appareils convergent.
-    // On ne conserve le local QUE si la lecture a échoué (erreur réseau), pour ne pas vider l'écran.
-    if(!c.error && Array.isArray(c.data)){ cart.clear(); c.data.forEach(r=>{ cart.add(r.recipe_id); sel.set(r.recipe_id, r.servings); }); saveCartLocal(); }
-    if(!k.error && Array.isArray(k.data)){ checked.clear(); k.data.forEach(r=>{ checked.add(String(r.item_key).split("__")[0]); }); saveChecksLocal(); }
-    if(!im.error && Array.isArray(im.data)){ overrides.clear(); im.data.forEach(r=>overrides.set(r.recipe_id, r.url)); }
-    if(!ra.error && Array.isArray(ra.data)){ ratings.clear(); ra.data.forEach(r=>ratings.set(r.recipe_id, r.stars)); }
-    if(!cm.error && Array.isArray(cm.data)){ comments.clear(); cm.data.forEach(r=>{ const a=comments.get(r.recipe_id)||[]; a.push(r); comments.set(r.recipe_id, a); }); }
-    // articles manuels : Supabase fait autorité quand la lecture réussit
-    // (pas de re-push, sinon une suppression faite sur un appareil serait "ressuscitée" par l'autre).
-    try{
-      const mi = await supa.from("manual_items").select("id,item,cat").eq("list_id",LIST);
-      if(mi && !mi.error && Array.isArray(mi.data)){ MANUAL = mi.data.map(r=>({id:r.id,item:r.item,cat:r.cat})); saveManualLocal(); }
-    }catch(e){ /* table manual_items absente : on garde la version locale */ }
-    // état de synchro réel : vert seulement si les lectures partagées ont réussi
-    syncState = (!c.error && !k.error) ? "ok" : "offline";
+/* ---- écoute temps réel Firebase (onSnapshot) : les 2 téléphones convergent tout seuls ---- */
+let listenersStarted=false, commentUnsub=null;
+function startListeners(){
+  if(!SHARED || listenersStarted) return; listenersStarted=true;
+  // liste partagée : panier (map id→personnes) + cases cochées (array)
+  listRef().onSnapshot(snap=>{
+    const d = snap.data() || {};
+    cart.clear(); sel.clear();
+    const c = d.cart || {};
+    Object.keys(c).forEach(id=>{ cart.add(id); sel.set(id, c[id]); });
+    checked.clear();
+    (d.checks || []).forEach(k=>checked.add(String(k).split("__")[0]));
+    saveCartLocal(); saveChecksLocal();
+    syncState="ok";
     renderGrid(); updateCount(); showStatus(); if(view==="cart") renderCart();
-    if(openId){ renderRating(openId); renderComments(openId); }
-  }catch(e){ console.warn(e); syncState="offline"; showStatus(); }
-  pulling=false;
+  }, err=>{ console.warn(err); syncState="offline"; showStatus(); });
+  // articles ajoutés à la main
+  manualCol().onSnapshot(snap=>{
+    MANUAL = snap.docs.map(doc=>({id:doc.id, item:doc.data().item, cat:doc.data().cat}));
+    saveManualLocal();
+    if(view==="cart") renderCart();
+  }, err=>console.warn(err));
+  // photos + notes des recettes
+  recipesCol().onSnapshot(snap=>{
+    overrides.clear(); ratings.clear();
+    snap.docs.forEach(doc=>{ const d=doc.data()||{}; if(d.image) overrides.set(doc.id, d.image); if(d.stars) ratings.set(doc.id, d.stars); });
+    renderGrid(); if(openId){ renderRating(openId); }
+  }, err=>console.warn(err));
 }
+// commentaires : écoutés seulement pendant que la fiche est ouverte (sous-collection par recette)
+function watchComments(id){
+  stopComments();
+  if(!SHARED){ renderComments(id); return; }
+  commentUnsub = recipesCol().doc(id).collection("comments").orderBy("created_at","asc").onSnapshot(snap=>{
+    comments.set(id, snap.docs.map(doc=>({id:doc.id, ...doc.data()})));
+    if(openId===id) renderComments(id);
+  }, err=>console.warn(err));
+}
+function stopComments(){ if(commentUnsub){ try{ commentUnsub(); }catch(e){} commentUnsub=null; } }
 
 loadCartLocal(); loadChecksLocal(); loadManualLocal();   // affichage immédiat depuis le local (survit au rechargement)
 renderFilters(); renderGrid(); updateCount(); showStatus();
-if(SHARED){
-  pullState();
-  supa.channel("carnet-"+LIST)
-    .on("postgres_changes",{event:"*",schema:"public",table:"cart"},   pullState)
-    .on("postgres_changes",{event:"*",schema:"public",table:"checks"}, pullState)
-    .on("postgres_changes",{event:"*",schema:"public",table:"recipe_images"}, pullState)
-    .on("postgres_changes",{event:"*",schema:"public",table:"recipe_ratings"}, pullState)
-    .on("postgres_changes",{event:"*",schema:"public",table:"recipe_comments"}, pullState)
-    .subscribe();
-  // canal séparé pour manual_items : si la table n'existe pas encore, ça ne casse pas le canal principal
-  try{
-    supa.channel("carnet-manual-"+LIST)
-      .on("postgres_changes",{event:"*",schema:"public",table:"manual_items"}, pullState)
-      .subscribe();
-  }catch(e){ /* table absente : ignoré */ }
-  // re-synchronise dès que l'app revient au premier plan (essentiel entre 2 téléphones)
-  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pullState(); });
-  window.addEventListener("focus", pullState);
-}</script>
+if(SHARED){ startListeners(); }
+</script>
 </body>
 </html>
