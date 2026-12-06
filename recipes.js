@@ -912,5 +912,28 @@ window.RECIPES = [
       "Émince très finement l'oignon et incorpore-le avec le paprika, du sel et du poivre.",
       "Laisse reposer au frais au moins 1 h pour que les saveurs se développent. Sers à l'apéro avec des bretzels, du pain de campagne ou des radis."
     ]
+  },
+  {
+    id:"baguettes", name:"Baguettes maison", emoji:"🥖",
+    image:"images/baguettes.jpg", servings:3, temps:40, tags:["pain","boulangerie","végé"],
+    ingredients:[
+      {item:"farine T65 (tradition française, Francine)", qty:420, unit:"g", cat:"Épicerie"},
+      {item:"farine complète T150 (Francine)", qty:80, unit:"g", cat:"Épicerie"},
+      {item:"levure boulangère instantanée (Francine)", qty:4, unit:"g", cat:"Épicerie"},
+      {item:"sel", qty:10, unit:"g", cat:"Épicerie"},
+    ],
+    steps:[
+      "La veille au soir. Dans un grand saladier, mélange les deux farines (420 g T65 + 80 g T150), le sel et la levure instantanée. Ajoute 360 ml d'eau tiède (≈ 72 % d'hydratation) et mélange jusqu'à une pâte collante, sans farine sèche.",
+      "Pétris à la main 5 à 10 min jusqu'à une pâte souple et élastique. Couvre et laisse reposer 30 min.",
+      "Fais 3 à 4 rabats (soulève la pâte par un bord et replie-la sur elle-même, en tournant le saladier), un toutes les 30 min. La pâte devient lisse et prend du corps.",
+      "Laisse pousser 1 à 2 h à température ambiante, jusqu'à ce qu'elle gonfle d'environ +50 % (étape clé qui manquait au 1er essai).",
+      "Couvre et place au frigo 12 à 24 h : la pousse lente au froid développe le goût et les alvéoles.",
+      "Le lendemain. Sors la pâte, dégaze-la doucement et divise-la en 2 ou 3 pâtons. Façonne chaque pâton en baguette : aplatis en rectangle, replie, soude, puis roule et étire sans trop serrer.",
+      "Dépose les baguettes sur une plaque farinée (ou dans un moule à baguettes), couvre et laisse pousser 1 h à 1 h 30. Test du doigt : un léger creux doit revenir lentement sans s'affaisser.",
+      "Préchauffe le four Constructa en mode voûte et sole (3ᵉ icône de la rangée du haut), grille au milieu, avec un bac d'eau posé sur une plaque au gradin le plus bas. Monte à 250 °C.",
+      "Grigne les baguettes (lame en biais), enfourne et verse aussitôt de l'eau chaude dans la lèchefrite pour faire de la vapeur. Cuis 10 min à 250 °C.",
+      "Baisse à 230 °C, retire le bac d'eau et poursuis la cuisson. Vérifie dès 15–16 min : les baguettes sont cuites bien dorées et sonnent creux dessous (20–25 min au total). Laisse refroidir sur une grille.",
+      "Astuce mie : moins de T150 (50–60 g) = mie plus légère et claire ; plus de T150 = pain plus rustique et dense. Si la pâte gonfle peu au froid, monte la levure à 5 g."
+    ]
   }
 ];
