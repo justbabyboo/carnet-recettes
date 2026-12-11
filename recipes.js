@@ -985,5 +985,33 @@ window.RECIPES = [
       "Fais griller les tranches de pain. Répartis la soupe dans des bols allant au four, pose le pain dessus et couvre généreusement de fromage râpé.",
       "Passe sous le gril du four 5-8 min jusqu'à ce que le fromage soit doré et gratiné. Sers brûlant."
     ]
+  },
+  {
+    id:"soupe-saumon", name:"Soupe de saumon nordique (lohikeitto)", emoji:"🍲",
+    image:"images/soupe-saumon.jpg", servings:4, temps:40, tags:["soupe","poisson","nordique"],
+    ingredients:[
+      {item:"pavés de saumon (sans peau)", qty:400, unit:"g", cat:"Traiteur"},
+      {item:"pommes de terre", qty:400, unit:"g", cat:"Légumes"},
+      {item:"carottes", qty:2, unit:"", cat:"Légumes"},
+      {item:"poireau", qty:1, unit:"", cat:"Légumes"},
+      {item:"oignon", qty:1, unit:"", cat:"Légumes"},
+      {item:"tomates (facultatif)", qty:2, unit:"", cat:"Légumes"},
+      {item:"crème fraîche (ou entière liquide)", qty:200, unit:"ml", cat:"Crèmerie"},
+      {item:"beurre", qty:30, unit:"g", cat:"Crèmerie"},
+      {item:"bouillon de légumes", qty:1, unit:"l", cat:"Épicerie"},
+      {item:"aneth (bien généreux)", qty:1, unit:"bouquet", cat:"Herbes"},
+      {item:"pain de seigle / pain noir (au service)", qty:0, unit:"", cat:"Boulangerie"},
+      {item:"piment de la Jamaïque (facultatif)", qty:0, unit:"", cat:"Épicerie"},
+      {item:"citron", qty:1, unit:"", cat:"Fruits"},
+      {item:"sel", qty:0, unit:"", cat:"Épicerie"},
+      {item:"poivre", qty:0, unit:"", cat:"Épicerie"},
+    ],
+    steps:[
+      "Fais fondre le beurre dans une grande casserole. Fais-y suer l'oignon émincé et le blanc de poireau sans colorer, 5 min.",
+      "Ajoute les pommes de terre et les carottes en dés (et les tomates concassées si tu en mets). Verse le bouillon chaud, sale, poivre, ajoute éventuellement un peu de piment de la Jamaïque.",
+      "Laisse mijoter 15-20 min jusqu'à ce que les légumes soient tendres mais encore en morceaux (surtout pas mixés : c'est une soupe où l'on mange les morceaux).",
+      "Coupe le saumon en gros cubes et plonge-les dans la soupe. Laisse pocher 5-6 min à feu doux, juste jusqu'à ce qu'il s'effeuille (ne pas trop cuire).",
+      "Hors du feu, incorpore la crème et une grosse poignée d'aneth ciselé. Rectifie l'assaisonnement, ajoute un trait de citron. Sers bien chaud avec du pain de seigle / pain noir."
+    ]
   }
 ];
