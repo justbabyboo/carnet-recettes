@@ -935,5 +935,55 @@ window.RECIPES = [
       "Baisse à 230 °C, retire le bac d'eau et poursuis la cuisson. Vérifie dès 15–16 min : les baguettes sont cuites bien dorées et sonnent creux dessous (20–25 min au total). Laisse refroidir sur une grille.",
       "Astuce mie : moins de T150 (50–60 g) = mie plus légère et claire ; plus de T150 = pain plus rustique et dense. Si la pâte gonfle peu au froid, monte la levure à 5 g."
     ]
+  },
+  {
+    id:"quiche-chevre-epinard", name:"Quiche chèvre & épinards", emoji:"🥧",
+    image:"images/quiche-chevre-epinard.jpg", servings:4, temps:55, tags:["végé","gratin","four"],
+    ingredients:[
+      {item:"pâte brisée (prête à dérouler)", qty:1, unit:"", cat:"Crèmerie"},
+      {item:"pousses d'épinards (ou épinards surgelés)", qty:300, unit:"g", cat:"Légumes"},
+      {item:"bûche de chèvre", qty:150, unit:"g", cat:"Crèmerie"},
+      {item:"œufs", qty:3, unit:"", cat:"Crèmerie"},
+      {item:"crème fraîche", qty:200, unit:"ml", cat:"Crèmerie"},
+      {item:"oignon", qty:1, unit:"", cat:"Légumes"},
+      {item:"ail", qty:1, unit:"gousse", cat:"Légumes"},
+      {item:"huile d'olive", qty:0, unit:"", cat:"Épicerie"},
+      {item:"noix de muscade", qty:0, unit:"", cat:"Épicerie"},
+      {item:"sel", qty:0, unit:"", cat:"Épicerie"},
+      {item:"poivre", qty:0, unit:"", cat:"Épicerie"},
+    ],
+    steps:[
+      "Préchauffe le four à 180°C. Déroule la pâte dans un moule, pique-la à la fourchette.",
+      "Fais revenir l'oignon émincé et l'ail dans un filet d'huile, ajoute les épinards jusqu'à ce qu'ils réduisent et rendent leur eau. Égoutte, sale, poivre.",
+      "Bats les œufs avec la crème, une pincée de muscade, sel et poivre.",
+      "Répartis les épinards sur la pâte, ajoute le chèvre en rondelles, verse l'appareil œufs-crème.",
+      "Enfourne 30-35 min jusqu'à ce que la quiche soit dorée et prise. Laisse tiédir avant de couper."
+    ]
+  },
+  {
+    id:"soupe-oignon", name:"Soupe à l'oignon gratinée", emoji:"🧅",
+    image:"images/soupe-oignon.jpg", servings:4, temps:60, tags:["soupe","mijoté","four","végé"],
+    ingredients:[
+      {item:"oignons jaunes", qty:1, unit:"kg", cat:"Légumes"},
+      {item:"ail", qty:2, unit:"gousses", cat:"Légumes"},
+      {item:"beurre", qty:40, unit:"g", cat:"Crèmerie"},
+      {item:"farine", qty:1, unit:"c.s.", cat:"Épicerie"},
+      {item:"vin blanc sec", qty:150, unit:"ml", cat:"Épicerie"},
+      {item:"bouillon de légumes", qty:1, unit:"l", cat:"Épicerie"},
+      {item:"gruyère ou comté râpé", qty:150, unit:"g", cat:"Crèmerie"},
+      {item:"pain / baguette (tranches)", qty:8, unit:"", cat:"Boulangerie"},
+      {item:"feuille de laurier", qty:1, unit:"", cat:"Épicerie"},
+      {item:"thym", qty:0, unit:"", cat:"Épicerie"},
+      {item:"huile d'olive", qty:0, unit:"", cat:"Épicerie"},
+      {item:"sel", qty:0, unit:"", cat:"Épicerie"},
+      {item:"poivre", qty:0, unit:"", cat:"Épicerie"},
+    ],
+    steps:[
+      "Émince finement tous les oignons. Fais-les fondre dans le beurre + un filet d'huile à feu moyen-doux, en remuant souvent, 25-30 min : ils doivent devenir dorés et confits (c'est l'étape clé, ne pas brûler).",
+      "Ajoute l'ail écrasé, saupoudre de farine, mélange 1 min. Déglace au vin blanc et laisse réduire 2 min.",
+      "Verse le bouillon chaud, ajoute laurier et thym, sale et poivre. Laisse mijoter à couvert 20-25 min.",
+      "Fais griller les tranches de pain. Répartis la soupe dans des bols allant au four, pose le pain dessus et couvre généreusement de fromage râpé.",
+      "Passe sous le gril du four 5-8 min jusqu'à ce que le fromage soit doré et gratiné. Sers brûlant."
+    ]
   }
 ];
