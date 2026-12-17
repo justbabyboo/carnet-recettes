@@ -1013,5 +1013,28 @@ window.RECIPES = [
       "Coupe le saumon en gros cubes et plonge-les dans la soupe. Laisse pocher 5-6 min à feu doux, juste jusqu'à ce qu'il s'effeuille (ne pas trop cuire).",
       "Hors du feu, incorpore la crème et une grosse poignée d'aneth ciselé. Rectifie l'assaisonnement, ajoute un trait de citron. Sers bien chaud avec du pain de seigle / pain noir."
     ]
+  },
+  {
+    id:"gratin-chou-fleur", name:"Gratin de chou-fleur", emoji:"🧀",
+    image:"images/gratin-chou-fleur.jpg", servings:4, temps:55, tags:["végé","gratin","four"],
+    ingredients:[
+      {item:"chou-fleur (~1 kg)", qty:1, unit:"", cat:"Légumes"},
+      {item:"beurre", qty:50, unit:"g", cat:"Crèmerie"},
+      {item:"farine", qty:50, unit:"g", cat:"Épicerie"},
+      {item:"lait", qty:600, unit:"ml", cat:"Crèmerie"},
+      {item:"gruyère râpé", qty:150, unit:"g", cat:"Crèmerie"},
+      {item:"chapelure", qty:2, unit:"c.s.", cat:"Épicerie"},
+      {item:"noix de muscade", qty:0, unit:"", cat:"Épicerie"},
+      {item:"sel", qty:0, unit:"", cat:"Épicerie"},
+      {item:"poivre", qty:0, unit:"", cat:"Épicerie"},
+    ],
+    steps:[
+      "Détaille le chou-fleur en fleurettes. Cuis-les 8-10 min à l'eau bouillante salée : tendres mais encore fermes. Égoutte très bien et laisse s'essorer.",
+      "Préchauffe le four à 200°C et beurre un plat à gratin.",
+      "Béchamel : fais fondre le beurre, ajoute la farine et mélange 1 min. Verse le lait petit à petit en fouettant, puis cuis à feu moyen jusqu'à ce que la sauce épaississe et nappe la cuillère.",
+      "Hors du feu, assaisonne de muscade, sel et poivre, puis incorpore les deux tiers du gruyère jusqu'à une sauce lisse.",
+      "Dispose le chou-fleur dans le plat, nappe de béchamel, parsème du reste de gruyère et de la chapelure.",
+      "Enfourne 25-30 min jusqu'à ce que le dessus soit bien doré et gratiné. Laisse reposer 5 min avant de servir."
+    ]
   }
 ];
